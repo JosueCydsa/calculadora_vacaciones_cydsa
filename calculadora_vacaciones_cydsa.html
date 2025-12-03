@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de Vacaciones y Prima - CYDSA</title>
+  <style>
+    :root {
+      --primary: #0b5ed7;
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0; padding: 0;
+    }
+    .container {
+      max-width: 680px; margin: 40px auto; padding: 24px;
+    }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 24px; box-shadow: 0 6px 24px rgba(0,0,0,.08);
+    }
+    h1 { font-size: 22px; margin: 0 0 12px; }
+    p { color: var(--muted); margin: 0 0 18px; }
+    label { display:block; font-weight:600; margin-bottom:8px; }
+    .row { display:flex; gap:12px; align-items:center; }
+    input[type=number] {
+      width: 160px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px;
+    }
+    button {
+      background: var(--primary); color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .result {
+      margin-top: 18px; display:grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .tile { background:#f0f5ff; border:1px solid #dbe7ff; padding:16px; border-radius:10px; }
+    .tile h3 { margin:0 0 8px; font-size:14px; color:#374151; }
+    .tile div { font-size:24px; font-weight:700; }
+    .footer { margin-top: 24px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Calculadora de Vacaciones y Prima (CYDSA)</h1>
+      <p>Ingresa tus años de antigüedad (1 a 50). Los resultados se basan en el tabulador del manual.</p>
+      <label for="anios">Años de antigüedad</label>
+      <div class="row">
+        <input id="anios" type="number" min="1" max="50" value="1" />
+        <button id="btn">Calcular</button>
+      </div>
+      <div class="result">
+        <div class="tile">
+          <h3>Días hábiles a disfrutar</h3>
+          <div id="diasHabiles">12</div>
+        </div>
+        <div class="tile">
+          <h3>Días de prima vacacional</h3>
+          <div id="diasPrima">6</div>
+        </div>
+      </div>
+      <div class="footer">Referencia: Tabulador oficial del Manual de Prestaciones y Procedimientos Laborales de CYDSA.</div>
+    </div>
+  </div>
+
+  <script>
+    const TABULADOR = {"1": [12, 6], "2": [14, 7], "3": [16, 9], "4": [18, 10], "5": [20, 11], "6": [22, 12], "7": [22, 13], "8": [22, 14], "9": [22, 16], "10": [22, 17], "11": [24, 18], "12": [24, 19], "13": [24, 19], "14": [24, 21], "15": [24, 21], "16": [26, 21], "17": [26, 21], "18": [26, 21], "19": [26, 23], "20": [26, 23], "21": [28, 23], "22": [28, 23], "23": [28, 23], "24": [28, 23], "25": [28, 25], "26": [30, 25], "27": [30, 25], "28": [30, 26], "29": [30, 26], "30": [32, 26], "31": [32, 26], "32": [32, 26], "33": [32, 26], "34": [32, 26], "35": [32, 27], "36": [34, 27], "37": [34, 27], "38": [34, 28], "39": [34, 28], "40": [34, 28], "41": [36, 28], "42": [36, 28], "43": [36, 28], "44": [36, 28], "45": [36, 28], "46": [38, 28], "47": [38, 28], "48": [38, 28], "49": [38, 28], "50": [38, 28]};
+    const input = document.getElementById('anios');
+    const btn = document.getElementById('btn');
+    const diasHabiles = document.getElementById('diasHabiles');
+    const diasPrima = document.getElementById('diasPrima');
+
+    function calcular() {
+      const anios = parseInt(input.value, 10);
+      if (isNaN(anios) || anios < 1 || anios > 50) {
+        alert('Ingresa un valor entre 1 y 50');
+        return;
+      }
+      const res = TABULADOR[anios];
+      if (!res) {
+        diasHabiles.textContent = '-';
+        diasPrima.textContent = '-';
+        return;
+      }
+      diasHabiles.textContent = res[0];
+      diasPrima.textContent = res[1];
+    }
+
+    btn.addEventListener('click', calcular);
+    input.addEventListener('input', () => {
+      if (input.value) { calcular(); }
+    });
+  </script>
+</body>
+</html>
